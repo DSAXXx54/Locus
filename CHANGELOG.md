@@ -1,3 +1,41 @@
+# Locus v0.4.10
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.4.10#english)
+
+## 中文
+
+### 实时图表、公式回放与更新恢复改进
+
+- **实时行情**　最新价在图表上平滑移动。行情密集时会跳过过时的画面，指标计算与提醒仍使用实际报价。修复未收盘 K 线在行情短暂中断后可能停住的问题。
+- **标签智能避让**　在带标签的自定义指标设置中，将「标签智能避让」设为「开启」。例如，波段高点的文字会尽量避开 K 线、该指标的线条、圆点和其他标签，标记的时间与价格保持不变。选择「跟随公式」可恢复脚本设定。
+- **公式与回放**　改进 Pine 公式的条件数据请求、循环绘图和长历史回放。例如，从 5 分钟切换到 15 分钟时，支持的跨周期计算会跟随回放时点。复杂脚本仍受历史数据、单帧绘图和内存限制。修复一份公式草稿保存失败时，另一份已删除草稿可能重新出现的问题。
+- **交易时段与历史数据**　修正港股正常交易日下午 3 点至 4 点的回放时钟和部分特殊交易日。国内期货与期权可在首次设置时单独选择，改进夜盘时段和通达信分钟线历史回补。中文界面下，更多周期和指标名称使用中文。
+- **更新与工作区**　改进标签页、分窗和监控状态的恢复。若更新后有窗口未恢复，可在更新提示中重试。导入备份时，标签校验失败会保留原有界面偏好。更新前请保存编辑内容，退出应用期间本机提醒会暂停。
+- **连接 AI**　桌面端未能响应 MCP 初始化请求时，连接会在约 5 秒后报告超时。请检查 Locus 是否已运行，以及「连接 AI」中的配置。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.4.10/Locus_0.4.10_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.4.10/Locus_0.4.10_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.4.10_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.4.10_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.4.10) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.4.10/README.zh-CN.md)
+
+## English
+
+### Smoother live charts, more accurate formula replay and better update recovery
+
+- **Live quotes.** The last price moves smoothly on the chart. When quotes arrive in bursts, Locus skips stale frames. Indicators and alerts still use actual quotes. Fixed a case where an open candle could stop updating after a brief interruption.
+- **Smart label placement.** In the settings for a custom indicator that draws labels, set “Smart label placement” to “On”. For example, a swing-high label can move clear of candles and the indicator’s lines, dots and other labels while keeping the same time and price. Choose “Follow formula” to restore the script’s setting.
+- **Formulas and replay.** Improved conditional data requests, drawing loops and long-history replay for Pine formulas. For example, supported multi-timeframe calculations follow the replay cursor when switching from 5-minute to 15-minute bars. Data availability, per-frame drawing limits and memory budgets still apply. Deleting a draft now works even when another draft fails to save at the same time.
+- **Trading hours and history.** Corrected the Hong Kong replay clock for the final hour of regular trading and some exceptional sessions. You can select China Futures & Options separately during setup. Improved night sessions and the loading of older minute bars from TongDaXin. More intervals and indicators have Chinese names in the Chinese interface.
+- **Updates and workspaces.** Improved recovery of tabs, detached windows and monitors. If a window fails to reopen after an update, retry from the update prompt. When importing a backup, a failed tab check now leaves existing interface preferences intact. Save your work before updating. Local alerts pause while Locus is closed.
+- **Connect AI.** If the desktop app does not respond to MCP initialization, the connection reports a timeout after about five seconds. Check that Locus is running and review the Connect AI settings.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.10/Locus_0.4.10_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.10/Locus_0.4.10_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.10_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.10_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.4.10) · [English guide](https://github.com/HZXJason/Locus/blob/v0.4.10/README.en.md)
+
 # Locus v0.4.8
 
 [English](https://github.com/HZXJason/Locus/releases/tag/v0.4.8#english)

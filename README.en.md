@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.8</a>
+  <a href="#highlights">✨ What's New in v0.4.10</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,20 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.8 · Fixes for footprint charts, futures sessions and position drawings
+## ✨ v0.4.10 · Smoother live charts, more accurate formula replay and better update recovery
+
+- **Live quotes.** The last price moves smoothly on the chart. When quotes arrive in bursts, Locus skips stale frames. Indicators and alerts still use actual quotes. Fixed a case where an open candle could stop updating after a brief interruption.
+- **Smart label placement.** In the settings for a custom indicator that draws labels, set “Smart label placement” to “On”. For example, a swing-high label can move clear of candles and the indicator’s lines, dots and other labels while keeping the same time and price. Choose “Follow formula” to restore the script’s setting.
+- **Formulas and replay.** Improved conditional data requests, drawing loops and long-history replay for Pine formulas. For example, supported multi-timeframe calculations follow the replay cursor when switching from 5-minute to 15-minute bars. Data availability, per-frame drawing limits and memory budgets still apply. Deleting a draft now works even when another draft fails to save at the same time.
+- **Trading hours and history.** Corrected the Hong Kong replay clock for the final hour of regular trading and some exceptional sessions. You can select China Futures & Options separately during setup. Improved night sessions and the loading of older minute bars from TongDaXin. More intervals and indicators have Chinese names in the Chinese interface.
+- **Updates and workspaces.** Improved recovery of tabs, detached windows and monitors. If a window fails to reopen after an update, retry from the update prompt. When importing a backup, a failed tab check now leaves existing interface preferences intact. Save your work before updating. Local alerts pause while Locus is closed.
+- **Connect AI.** If the desktop app does not respond to MCP initialization, the connection reports a timeout after about five seconds. Check that Locus is running and review the Connect AI settings.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.4.10/Locus_0.4.10_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.4.10/Locus_0.4.10_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.4.10_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.4.10_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+## v0.4.8 · Fixes for footprint charts, futures sessions and position drawings
 
 - **Footprint charts.** Switching timeframes and reopening a chart now prioritizes visible price levels and reuses recent trades. Footprints also refresh when historical candle times are corrected. The first load and gaps in trade history may still require a download from your provider.
 - **Chinese futures.** Improved TongDaXin contract search, continuous series selection and trading dates for night sessions. For example, search for `AL0` and choose Weighted to find the aluminum series. Choose GFEX spreads to view calendar spread bids and asks, then select a month to open that contract. Coverage depends on the feed.
@@ -414,6 +427,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.4.10** — Smoother live charts, more accurate formula replay and better update recovery
 - [x] **v0.4.8** — Fixes for footprint charts, futures sessions and position drawings
 - [x] **v0.4.7** — More market data, AI connections and chart drawing controls
 - [x] **v0.4.6** — Locus Hub community indicators, legend sorting and timeframe scrolling
