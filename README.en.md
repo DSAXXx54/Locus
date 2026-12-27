@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.4.10</a>
+  <a href="#highlights">✨ What's New in v0.5.0</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,21 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.4.10 · Smoother live charts, more accurate formula replay and better update recovery
+## ✨ v0.5.0 · Replay trading, TongDaXin formulas and custom stock screens
+
+- **Replay trading.** Practice entries, partial exits and blind sessions on historical candles. Open “Bar Replay → Replay trading”. Start at the cursor, pick a time or draw a random sample from a watchlist group. Hide the symbol, pause and resume, then review fills, net P&L and drawdown. Sessions stay on this device, outside regular backups. Simulated orders never reach a broker.
+- **TongDaXin formulas.** Paste plain-text TDX formulas, set parameters and plot studies on the chart or in a separate pane. Open “Indicators → Custom → New Formula”, choose “TongDaXin” and try the KDJ example. Supported features include selected drawing functions, confirmed higher-timeframe data and local studies. A linked study is a snapshot. Link it again to pick up changes. Encrypted files and some functions that use future data are unsupported.
+- **Formula screens.** Screen stocks with TongDaXin or Locus formulas and see which symbols were skipped and why. In “Stock Screener → Formula screen”, select “TongDaXin → Screen” and try `XG:C>MA(C,20);` to find closes above the 20-day moving average. The screen uses cached, closed, unadjusted daily bars. “Fetch bars and run” draws on your provider quota. Enable TongDaXin under “Connections → A shares” for the Shanghai and Shenzhen catalog. Daily bars still come from your chosen feed.
+- **Fills and results.** Check the currency, tick size, quantity step, multiplier, flat fee per fill and slippage before starting. The simulation uses single-currency linear P&L and a 1× net position. Market orders fill at the next execution bar’s open. If a bar hits both protective levels on an existing position, the stop takes priority. Rewinding is read-only. Open positions are marked at the current close when you finish. Drawdown uses closing equity on each execution bar and can miss intrabar moves.
+- **Alerts.** Edit conditions, expiration, cooldown and notification channels. Fixed an off-by-one error in indicator movement alerts when a quote arrives outside the session. Rearm completed alerts and confirm the price basis if prompted. Local monitoring requires Locus to stay open. Sleep, network outages and notification permissions can interrupt alerts.
+- **Connections and options.** Set up TqSdk under “Market Connections → CN Futures” and search for commodity options by product or month, for example `期权 甲醇` for methanol. Coverage depends on the provider and account permissions. Improved connection diagnostics and HTTP and WebSocket proxy handling. Allow about two seconds for system proxy changes to reach new connections. Reconnect existing sessions. PAC scripts are unsupported.
+- **Charts and updates.** Long and short position drawings now set the entry on release. Transparent histogram bars no longer displace labels. Improved watchlist group dragging and Windows window controls. The update window can show release highlights and a developer announcement. Save edits before updating.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.5.0/Locus_0.5.0_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.5.0/Locus_0.5.0_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.5.0_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.5.0_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+## v0.4.10 · Smoother live charts, more accurate formula replay and better update recovery
 
 - **Live quotes.** The last price moves smoothly on the chart. When quotes arrive in bursts, Locus skips stale frames. Indicators and alerts still use actual quotes. Fixed a case where an open candle could stop updating after a brief interruption.
 - **Smart label placement.** In the settings for a custom indicator that draws labels, set “Smart label placement” to “On”. For example, a swing-high label can move clear of candles and the indicator’s lines, dots and other labels while keeping the same time and price. Choose “Follow formula” to restore the script’s setting.
@@ -427,6 +441,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.5.0** — Replay trading, TongDaXin formulas and custom stock screens
 - [x] **v0.4.10** — Smoother live charts, more accurate formula replay and better update recovery
 - [x] **v0.4.8** — Fixes for footprint charts, futures sessions and position drawings
 - [x] **v0.4.7** — More market data, AI connections and chart drawing controls

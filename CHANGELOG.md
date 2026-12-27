@@ -1,3 +1,43 @@
+# Locus v0.5.0
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.5.0#english)
+
+## 中文
+
+### 回放模拟交易、通达信公式与自定义选股
+
+- **模拟交易**　在历史 K 线上练习下单、分批平仓和盲测。打开「K 线回放 → 模拟交易」，从当前时点、指定时间或自选分组随机抽取的样本开始。可以隐藏标的，暂停后继续训练，结束时查看每笔成交、净盈亏和回撤。训练记录单独保存在本机，常规备份不包含这些记录。模拟订单不会发往券商。
+- **通达信公式**　可以粘贴通达信明文源码，设置参数并在主图或副图绘制指标。在「技术指标 → 自定义 → 新建自编公式」选择「通达信」，试用 KDJ 示例。支持部分绘图函数、已确认的高周期数据和本地指标引用。关联时会复制一份源码，原指标修改后需重新关联。暂不支持加密文件和部分依赖未来数据的函数。
+- **公式选股**　用通达信或 Locus 公式筛选股票，查看命中和跳过的原因。在「选股器 → 公式选股」选择「通达信 → 条件选股」，输入 `XG:C>MA(C,20);` 查找收盘价高于 20 日均线的股票。默认使用本机已收盘、不复权的日线。首次使用可点「更新日线并选股」，会消耗行情源额度。启用「行情连接 → A 股 → 通达信」后可选沪深目录，日线仍沿用当前行情源。
+- **成交与统计**　训练前请核对币种、最小变动价位、数量步长、合约乘数、每笔费用和滑点。模拟采用单币种线性盈亏和 1 倍净持仓。市价单在下一根执行柱开盘时撮合，已有持仓同一根柱内同时触及止盈和止损时先计止损。回看时只读，结束时未平仓部分按当前收盘价估值。最大回撤按每根执行柱收盘净值计算，无法反映柱内全部波动。
+- **警报**　可编辑现有警报的条件、到期时间、冷却时间和通知渠道。修复盘外报价到来时部分指标涨跌条件可能错用前一根 K 线的问题。已完成的警报需重新布防，若提示核对价格口径，请确认后再开启。本机监控需要 Locus 持续运行，休眠、断网或通知权限受限可能导致遗漏。
+- **行情连接与期权**　在「行情连接 → 国内期货」配置天勤后，可搜索商品期权，例如输入「期权 甲醇」再按月份查找。可用合约和行情取决于数据源及账户权限。改进了连接失败提示和 HTTP、WebSocket 代理处理。跟随系统时，代理设置变更约两秒后可用于新连接，已有连接需重连。暂不解析 PAC 脚本。
+- **图表与更新**　拖动多空仓位框时在松手后确定入场位置。修正透明柱对标签避让的影响，改进自选分组拖动和 Windows 窗口按钮。更新窗口可显示本次变化摘要和开发者公告。更新前请保存编辑内容。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.0/Locus_0.5.0_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.5.0/Locus_0.5.0_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.5.0_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.5.0_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+macOS 通用版支持 Apple 芯片和 Intel。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.5.0) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.5.0/README.zh-CN.md)
+
+## English
+
+### Replay trading, TongDaXin formulas and custom stock screens
+
+- **Replay trading.** Practice entries, partial exits and blind sessions on historical candles. Open “Bar Replay → Replay trading”. Start at the cursor, pick a time or draw a random sample from a watchlist group. Hide the symbol, pause and resume, then review fills, net P&L and drawdown. Sessions stay on this device, outside regular backups. Simulated orders never reach a broker.
+- **TongDaXin formulas.** Paste plain-text TDX formulas, set parameters and plot studies on the chart or in a separate pane. Open “Indicators → Custom → New Formula”, choose “TongDaXin” and try the KDJ example. Supported features include selected drawing functions, confirmed higher-timeframe data and local studies. A linked study is a snapshot. Link it again to pick up changes. Encrypted files and some functions that use future data are unsupported.
+- **Formula screens.** Screen stocks with TongDaXin or Locus formulas and see which symbols were skipped and why. In “Stock Screener → Formula screen”, select “TongDaXin → Screen” and try `XG:C>MA(C,20);` to find closes above the 20-day moving average. The screen uses cached, closed, unadjusted daily bars. “Fetch bars and run” draws on your provider quota. Enable TongDaXin under “Connections → A shares” for the Shanghai and Shenzhen catalog. Daily bars still come from your chosen feed.
+- **Fills and results.** Check the currency, tick size, quantity step, multiplier, flat fee per fill and slippage before starting. The simulation uses single-currency linear P&L and a 1× net position. Market orders fill at the next execution bar’s open. If a bar hits both protective levels on an existing position, the stop takes priority. Rewinding is read-only. Open positions are marked at the current close when you finish. Drawdown uses closing equity on each execution bar and can miss intrabar moves.
+- **Alerts.** Edit conditions, expiration, cooldown and notification channels. Fixed an off-by-one error in indicator movement alerts when a quote arrives outside the session. Rearm completed alerts and confirm the price basis if prompted. Local monitoring requires Locus to stay open. Sleep, network outages and notification permissions can interrupt alerts.
+- **Connections and options.** Set up TqSdk under “Market Connections → CN Futures” and search for commodity options by product or month, for example `期权 甲醇` for methanol. Coverage depends on the provider and account permissions. Improved connection diagnostics and HTTP and WebSocket proxy handling. Allow about two seconds for system proxy changes to reach new connections. Reconnect existing sessions. PAC scripts are unsupported.
+- **Charts and updates.** Long and short position drawings now set the entry on release. Transparent histogram bars no longer displace labels. Improved watchlist group dragging and Windows window controls. The update window can show release highlights and a developer announcement. Save edits before updating.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.5.0/Locus_0.5.0_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.5.0/Locus_0.5.0_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.5.0_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.5.0_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.5.0) · [English guide](https://github.com/HZXJason/Locus/blob/v0.5.0/README.en.md)
+
 # Locus v0.4.10
 
 [English](https://github.com/HZXJason/Locus/releases/tag/v0.4.10#english)
