@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.5.0</a>
+  <a href="#highlights">✨ What's New in v0.5.1</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,19 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.5.0 · Replay trading, TongDaXin formulas and custom stock screens
+## ✨ v0.5.1 · Faster chart switching, local paper trading and market connections
+
+- **Chart tabs.** Your five most recent chart tabs can keep receiving quotes and retain their zoom and indicators. Background charts pause drawing. When you open a sixth chart or resources run low, Locus releases the least recently viewed background chart first. If you leave a chart during Bar Replay, it reloads market data when you return.
+- **Paper trading.** Open “Trade → Paper Trading” to practice placing, changing and canceling orders on your chart. Each settlement currency starts with 100,000 in virtual funds. The local simulator uses the latest valid trade price and 1× net positions, with no fees or queue simulation. Disconnecting or quitting preserves positions and orders. Matching resumes with fresh quotes only. Orders never reach a broker.
+- **Market connections.** Manage data accounts and compare crypto, US stock and A-share feeds in “Market Connections”. The time in milliseconds measures the connection check. Quote delays depend on your provider and data permissions. Find custom API and proxy settings under “APIs & proxy”.
+- **Replay.** The toolbar now has one Replay menu. Choose “Bar Replay” to pick a starting candle on the chart, or “Replay trading” to start or resume a historical practice session. Replay records stay separate from your paper trading account.
+- **Watchlists.** Choose which columns to show and create alerts for symbols with live feeds across a watchlist group. Keep Locus running for local monitoring. Sleep or network outages can interrupt alerts.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.5.1/Locus_0.5.1_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.5.1/Locus_0.5.1_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.5.1_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.5.1_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+The universal macOS build supports Apple silicon and Intel. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+## v0.5.0 · Replay trading, TongDaXin formulas and custom stock screens
 
 - **Replay trading.** Practice entries, partial exits and blind sessions on historical candles. Open “Bar Replay → Replay trading”. Start at the cursor, pick a time or draw a random sample from a watchlist group. Hide the symbol, pause and resume, then review fills, net P&L and drawdown. Sessions stay on this device, outside regular backups. Simulated orders never reach a broker.
 - **TongDaXin formulas.** Paste plain-text TDX formulas, set parameters and plot studies on the chart or in a separate pane. Open “Indicators → Custom → New Formula”, choose “TongDaXin” and try the KDJ example. Supported features include selected drawing functions, confirmed higher-timeframe data and local studies. A linked study is a snapshot. Link it again to pick up changes. Encrypted files and some functions that use future data are unsupported.
@@ -441,6 +453,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.5.1** — Faster chart switching, local paper trading and market connections
 - [x] **v0.5.0** — Replay trading, TongDaXin formulas and custom stock screens
 - [x] **v0.4.10** — Smoother live charts, more accurate formula replay and better update recovery
 - [x] **v0.4.8** — Fixes for footprint charts, futures sessions and position drawings
