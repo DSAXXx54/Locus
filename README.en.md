@@ -16,7 +16,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
     <img src="https://img.shields.io/github/v/release/HZXJason/Locus?style=flat-square&color=10b981&label=Download" alt="Latest Release" />
   </a>
   <a href="https://github.com/HZXJason/Locus/releases/latest">
-    <img src="https://img.shields.io/badge/macOS-Universal%20%C2%B7%20Notarized-0f172a?style=flat-square&logo=apple&logoColor=white" alt="macOS Universal" />
+    <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%C2%B7%20Notarized-0f172a?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon" />
   </a>
   <a href="https://github.com/HZXJason/Locus/releases/latest">
     <img src="https://img.shields.io/badge/Windows-x64%20(NSIS%20%2F%20MSI)-1d4ed8?style=flat-square&logo=windows11&logoColor=white" alt="Windows x64" />
@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.5.1</a>
+  <a href="#highlights">✨ What's New in v0.5.2</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,17 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.5.1 · Faster chart switching, local paper trading and market connections
+## ✨ v0.5.2 · Custom interval history and backtests (Apple silicon required on Mac)
+
+- **Custom intervals.** Scroll back across trading days on 4-minute charts and other custom intervals. This also works for newly added symbols. Locus builds candles from the same feed and respects session breaks, market closes and trading day boundaries. How far back you can go depends on the history your feed provides and the data stored locally.
+- **Chart backtests.** Run a strategy template on a chart, inspect individual trades and compare parameter settings. Backtests use historical data and never send orders to your broker.
+- **macOS.** Starting with 0.5.2, Locus requires an Apple M-series chip on macOS. Intel Mac users can stay on [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1).
+- **Market connections.** Sign-in and reconnection are improved for Futu OpenD and Longbridge. Find Hong Kong stocks by code, Chinese name or English name.
+- **Charts.** Customize order flow trade bubbles. Comparison symbols align more closely in time, and switching intervals during replay preserves the replay cutoff.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.5.2_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.5.2_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+## v0.5.1 · Faster chart switching, local paper trading and market connections
 
 - **Chart tabs.** Your five most recent chart tabs can keep receiving quotes and retain their zoom and indicators. Background charts pause drawing. When you open a sixth chart or resources run low, Locus releases the least recently viewed background chart first. If you leave a chart during Bar Replay, it reloads market data when you return.
 - **Paper trading.** Open “Trade → Paper Trading” to practice placing, changing and canceling orders on your chart. Each settlement currency starts with 100,000 in virtual funds. The local simulator uses the latest valid trade price and 1× net positions, with no fees or queue simulation. Disconnecting or quitting preserves positions and orders. Matching resumes with fresh quotes only. Orders never reach a broker.
@@ -348,7 +358,7 @@ Most traders juggle four tools at once — paying monthly subscriptions for spli
 
 | Capability | TradingView (Free Tier) | Broker / Exchange Web UI | **Locus (Free Desktop)** |
 | :--- | :---: | :---: | :---: |
-| **Desktop Platforms** | Browser / web wrapper | Vendor-locked | **macOS Universal (Notarized) + Windows x64 Native** |
+| **Desktop Platforms** | Browser / web wrapper | Vendor-locked | **macOS Apple silicon (Notarized) + Windows x64 Native** |
 | **Multi-Pane &amp; Multi-Screen Sync** | 1 chart only (paid splits) | Siloed by venue | **1–8 tiled panes + template tabs + detached window sync** |
 | **Indicators &amp; Independent Scales** | Max 2 | Limited built-ins | **Native indicators, 387 bundled formulas and independent scales** |
 | **Custom Formulas &amp; Backtesting** | Closed Pine Script | Not extensible | **Rust formula editor + screening + portfolio backtests** |
@@ -422,7 +432,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 
 | Platform | Recommended Installer | System Requirements | Signing &amp; Verification |
 | :--- | :--- | :--- | :--- |
-| **macOS Universal** | `Locus_x.y.z_universal.dmg` | Apple Silicon &amp; Intel Macs | **Apple Developer ID signed &amp; notarized** — drag **Locus.app** to **Applications** and launch directly |
+| **macOS · Apple silicon** | `Locus_x.y.z_universal.dmg` | Apple M-series chips only | **Apple Developer ID signed &amp; notarized** — drag **Locus.app** to **Applications** and launch directly |
 | **Windows x64** | `Locus_x.y.z_x64-setup.exe` (recommended)<br />`Locus_x.y.z_x64_en-US.msi` | Windows 10 / 11 64-bit (uses system WebView2) | Installers are unsigned. Check the release SHA-256 before installing. In-app updates are signed separately. |
 | **Linux preview** | `Locus_x.y.z_amd64.deb` | Ubuntu 24.04 x86_64 desktop | Check SHA-256 and install manually. MT5 is unavailable. |
 
@@ -453,6 +463,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.5.2** — Custom interval history and backtests (Apple silicon required on Mac)
 - [x] **v0.5.1** — Faster chart switching, local paper trading and market connections
 - [x] **v0.5.0** — Replay trading, TongDaXin formulas and custom stock screens
 - [x] **v0.4.10** — Smoother live charts, more accurate formula replay and better update recovery

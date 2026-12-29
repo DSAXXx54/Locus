@@ -1,3 +1,39 @@
+# Locus v0.5.2
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.5.2#english)
+
+## 中文
+
+### 自定义周期历史与图表回测（Mac 仅支持 M 系列）
+
+- **自定义周期**　向左拖动 4 分钟等自定义周期图表，现在可以看到更早交易日的 K 线。新添标的也可以直接加载。Locus 用同一行情源的基础 K 线合成历史，按交易时段处理午休、收盘和跨日边界。可回看的范围取决于该行情源提供的历史和本地已有数据。
+- **图表回测**　可以在图表上用策略模板运行回测，查看每笔交易并比较不同参数的结果。回测使用历史行情，不会向券商发送订单。
+- **macOS**　从 0.5.2 起，macOS 版仅支持 Apple M 系列芯片。Intel Mac 请继续使用 [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1)。
+- **行情连接**　改进富途 OpenD 与长桥的登录和重连流程。搜索港股时可以使用代码、中文名或英文名。
+- **图表显示**　可调整订单流成交气泡的样式，改进对比品种的时间对齐和回放时切换周期的显示。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.5.2_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.5.2_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+macOS [M 系列安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_universal.dmg) 沿用文件名中的 `universal`，仅包含 Apple 芯片版应用。Windows x64 请沿用现有安装格式（EXE 或 MSI）。Windows 安装包未加 Authenticode 签名，手动安装前请核对 SHA-256。应用内更新包有独立签名。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.5.2) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.5.2/README.zh-CN.md)
+
+## English
+
+### Custom interval history and backtests (Apple silicon required on Mac)
+
+- **Custom intervals.** Scroll back across trading days on 4-minute charts and other custom intervals. This also works for newly added symbols. Locus builds candles from the same feed and respects session breaks, market closes and trading day boundaries. How far back you can go depends on the history your feed provides and the data stored locally.
+- **Chart backtests.** Run a strategy template on a chart, inspect individual trades and compare parameter settings. Backtests use historical data and never send orders to your broker.
+- **macOS.** Starting with 0.5.2, Locus requires an Apple M-series chip on macOS. Intel Mac users can stay on [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1).
+- **Market connections.** Sign-in and reconnection are improved for Futu OpenD and Longbridge. Find Hong Kong stocks by code, Chinese name or English name.
+- **Charts.** Customize order flow trade bubbles. Comparison symbols align more closely in time, and switching intervals during replay preserves the replay cutoff.
+
+**Linux preview.** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb.sha256). In the download directory, run `sha256sum -c Locus_0.5.2_amd64.deb.sha256`. If verification succeeds, run `sudo apt install ./Locus_0.5.2_amd64.deb`. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+macOS [downloads](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_universal.dmg) keep the historical `universal` filename and contain only the Apple silicon app. On Windows x64, keep your existing installer format (EXE or MSI). The Windows installers have no Authenticode signature. Check SHA-256 before installing manually. In-app update packages are signed separately.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.5.2) · [English guide](https://github.com/HZXJason/Locus/blob/v0.5.2/README.en.md)
+
 # Locus v0.5.1
 
 [English](https://github.com/HZXJason/Locus/releases/tag/v0.5.1#english)

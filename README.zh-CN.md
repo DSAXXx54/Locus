@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/github/v/release/HZXJason/Locus?style=flat-square&color=10b981&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="最新版本" />
   </a>
   <a href="https://github.com/HZXJason/Locus/releases/latest">
-    <img src="https://img.shields.io/badge/macOS-Universal%20%C2%B7%20Apple%20%E5%85%AC%E8%AF%81-0f172a?style=flat-square&logo=apple&logoColor=white" alt="macOS Universal" />
+    <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%C2%B7%20Apple%20%E5%85%AC%E8%AF%81-0f172a?style=flat-square&logo=apple&logoColor=white" alt="macOS Apple Silicon" />
   </a>
   <a href="https://github.com/HZXJason/Locus/releases/latest">
     <img src="https://img.shields.io/badge/Windows-x64%20(NSIS%20%2F%20MSI)-1d4ed8?style=flat-square&logo=windows11&logoColor=white" alt="Windows x64" />
@@ -32,7 +32,7 @@
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ 下载 macOS / Windows 正式版及 Linux 预览版</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ v0.5.1 亮点</a>
+  <a href="#highlights">✨ v0.5.2 亮点</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 更新日志</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,17 @@
 
 <a id="highlights"></a>
 
-## ✨ v0.5.1 · 图表标签快速切换、本机模拟交易与行情连接
+## ✨ v0.5.2 · 自定义周期历史与图表回测（Mac 仅支持 M 系列）
+
+- **自定义周期**　向左拖动 4 分钟等自定义周期图表，现在可以看到更早交易日的 K 线。新添标的也可以直接加载。Locus 用同一行情源的基础 K 线合成历史，按交易时段处理午休、收盘和跨日边界。可回看的范围取决于该行情源提供的历史和本地已有数据。
+- **图表回测**　可以在图表上用策略模板运行回测，查看每笔交易并比较不同参数的结果。回测使用历史行情，不会向券商发送订单。
+- **macOS**　从 0.5.2 起，macOS 版仅支持 Apple M 系列芯片。Intel Mac 请继续使用 [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1)。
+- **行情连接**　改进富途 OpenD 与长桥的登录和重连流程。搜索港股时可以使用代码、中文名或英文名。
+- **图表显示**　可调整订单流成交气泡的样式，改进对比品种的时间对齐和回放时切换周期的显示。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.5.2/Locus_0.5.2_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.5.2_amd64.deb.sha256`，核对通过后运行 `sudo apt install ./Locus_0.5.2_amd64.deb`。更新需手动安装新包。保存凭据需要可用的 Secret Service（如 GNOME Keyring）。此版本暂不支持 MT5。
+
+## v0.5.1 · 图表标签快速切换、本机模拟交易与行情连接
 
 - **图表标签**　最近使用的五个图表标签可持续接收行情，切回来时保留缩放和指标。后台图表暂停绘制。超过五个标签或资源不足时，最久未查看的后台图表会先释放。离开正在回放的图表后，切回时会重新加载行情。
 - **模拟交易**　在「交易 → 模拟交易」连接本机账户，用当前图表行情练习下单、改单和撤单。每个结算币种各有 10 万虚拟资金。订单只在本机按最新有效成交价模拟撮合，采用 1 倍净持仓，不计手续费，不模拟排队。断开或退出后保留持仓和委托，重连后只处理新报价。订单不会发往券商。
@@ -336,7 +346,7 @@
 
 | 核心能力 | TradingView 免费版 | 传统券商 / 交易所网页端 | **Locus（免费桌面版）** |
 | :--- | :---: | :---: | :---: |
-| **桌面平台支持** | 浏览器 / 网页套壳 | 仅限自家生态 | **macOS Universal（Apple 公证）+ Windows x64 原生应用** |
+| **桌面平台支持** | 浏览器 / 网页套壳 | 仅限自家生态 | **macOS Apple 芯片版（Apple 公证）+ Windows x64 原生应用** |
 | **多图平铺 & 多屏联动** | 仅限单图（分屏付费） | 各市场割裂 | **1–8 窗格自由平铺 + 模板标签页 + 独立副屏同步** |
 | **技术指标与独立坐标** | 最多叠加 2 个 | 内置有限 | **原生指标、387 个内置公式与独立坐标轴** |
 | **自定义公式与策略回测** | 封闭 Pine Script | 几乎不可扩展 | **Rust 公式编辑器 + 分屏选股 + 组合回测** |
@@ -410,7 +420,7 @@
 
 | 平台 | 推荐安装包 | 系统要求 | 签名与校验说明 |
 | :--- | :--- | :--- | :--- |
-| **macOS（通用版）** | `Locus_x.y.z_universal.dmg` | Apple Silicon 与 Intel Mac | 已完成 **Apple Developer ID 签名与 Apple 公证**，拖入「应用程序」即可直接运行 |
+| **macOS · Apple 芯片** | `Locus_x.y.z_universal.dmg` | 仅支持 Apple M 系列芯片 | 已完成 **Apple Developer ID 签名与 Apple 公证**，拖入「应用程序」即可直接运行 |
 | **Windows 64 位** | `Locus_x.y.z_x64-setup.exe`（推荐）<br />`Locus_x.y.z_x64_en-US.msi` | Windows 10 / 11 64 位（使用系统 WebView2） | 安装包未签署 Authenticode。安装前请核对发布页的 `SHA-256`。应用内更新包另有签名。 |
 | **Linux 预览版** | `Locus_x.y.z_amd64.deb` | Ubuntu 24.04 x86_64 桌面 | 校验 SHA-256 后手动安装或更新。暂不支持 MT5。 |
 
@@ -441,6 +451,7 @@
 - [x] **v0.4.0**　订单流、四种成交量分布工具、券商行情连接、内置天勤和 387 个公式指标。
 - [x] **v0.4.1**　应用内下载与重启更新、SOCKS5 和按行情源及服务自定义分流。
 - [x] **v0.4.2**　平滑滚轮缩放、自选分组横向拖动和 Mac 默认高刷新率。
+- [x] **v0.5.2** — 自定义周期历史与图表回测（Mac 仅支持 M 系列）
 - [x] **v0.5.1** — 图表标签快速切换、本机模拟交易与行情连接
 - [x] **v0.5.0** — 回放模拟交易、通达信公式与自定义选股
 - [x] **v0.4.10** — 实时图表、公式回放与更新恢复改进
