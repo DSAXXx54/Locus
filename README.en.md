@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.5.2</a>
+  <a href="#highlights">✨ What's New in v0.5.3</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,13 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.5.2 · Custom interval history and backtests (Apple silicon required on Mac)
+## ✨ v0.5.3 · Pine array compatibility and replay trading improvements
+
+- Fixed cases where Pine scripts read the wrong array slice inside a loop.
+- Improved drawing array copies and editor hints for diagnosing script errors.
+- Improved indicator handling in replay trading and when restoring workspaces.
+
+## v0.5.2 · Custom interval history and backtests (Apple silicon required on Mac)
 
 - **Custom intervals.** Scroll back across trading days on 4-minute charts and other custom intervals. This also works for newly added symbols. Locus builds candles from the same feed and respects session breaks, market closes and trading day boundaries. How far back you can go depends on the history your feed provides and the data stored locally.
 - **Chart backtests.** Run a strategy template on a chart, inspect individual trades and compare parameter settings. Backtests use historical data and never send orders to your broker.
@@ -463,6 +469,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.5.3** — Pine array compatibility and replay trading improvements
 - [x] **v0.5.2** — Custom interval history and backtests (Apple silicon required on Mac)
 - [x] **v0.5.1** — Faster chart switching, local paper trading and market connections
 - [x] **v0.5.0** — Replay trading, TongDaXin formulas and custom stock screens
