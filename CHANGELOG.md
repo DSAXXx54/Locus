@@ -1,3 +1,41 @@
+# Locus v0.5.4
+
+[English](https://github.com/HZXJason/Locus/releases/tag/v0.5.4#english)
+
+## 中文
+
+### 足迹 CVD、移动筹码分布与按日期回放
+
+- **订单流**　普通 K 线图也可以添加「足迹累计成交量差」来查看买卖净量变化。CVD 从可见区间开始累计，遇到数据缺口会重新起算。需要行情源提供成交方向，≈ 表示估算或部分数据。在足迹图上拖动 Σ Δ 标题可将成交量分布移到另一侧。
+- **移动筹码分布**　添加 CYQ 后，移动十字光标可查看当时的成本分布与获利比例。分布由已加载的价格和成交量估算，获利比例按多头计算。查看期货主连时，可以选换月后的首个交易日作为起算日。
+- **历史回放**　选择回放起点时，可以按日期定位或加载更早的 K 线。例如，在 5 分钟图选择「按日期定位」，再点击当天要开始回放的那根 K 线。历史范围取决于行情源。无法核实来源或复权方式时，回放会保留原有数据。
+- **离线行情**　在「下载历史行情」中粘贴多个代码，或选「自选分组」批量下载。可分别选择沪深 A 股、美股和 Binance 现货的周期，下载后查看覆盖日期，再选用相应的离线库。美股需先启用 Yahoo Finance。
+- **行情与界面**　新增 biquote、Gate CFD 和 Gate Stocks 只读行情，分别标明报价和成交量限制。Gate Stocks 仅接收实时推送。指标面板支持按组查找，回放练习使用图表中已保存的指标参数。
+- **公式和回测**　改进 Pine 参数预览、数组运算和通达信公式调试。部分简单的 Pine v4 均线指标可预览并另存为 v5 副本，原稿保留。修正策略回测中的小数手数、部分成交和反手处理，低于最小交易单位的反向入场不会误平已有仓位。
+
+macOS [安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.4/Locus_0.5.4_universal.dmg) 沿用 `universal` 文件名，仅支持 Apple M 系列芯片。Intel Mac 请保留 [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1)。Windows x64 请沿用原安装格式（EXE 或 MSI）。手动安装包未加 Authenticode 签名，请先核对 SHA-256。应用内更新包有独立签名。
+
+**Linux 预览版**　适用于 Ubuntu 24.04 x86_64 桌面。下载 [安装包](https://github.com/HZXJason/Locus/releases/download/v0.5.4/Locus_0.5.4_amd64.deb) 和 [校验文件](https://github.com/HZXJason/Locus/releases/download/v0.5.4/Locus_0.5.4_amd64.deb.sha256)，在下载目录运行 `sha256sum -c Locus_0.5.4_amd64.deb.sha256`，通过后运行 `sudo apt install ./Locus_0.5.4_amd64.deb`。更新需手动安装。保存凭据需要 Secret Service（如 GNOME Keyring），暂不支持 MT5。
+
+[下载与校验文件](https://github.com/HZXJason/Locus/releases/tag/v0.5.4) · [中文使用指南](https://github.com/HZXJason/Locus/blob/v0.5.4/README.zh-CN.md)
+
+## English
+
+### Footprint CVD, moving cost distribution and replay by date
+
+- **Order flow** Add Footprint CVD to a regular candlestick chart to track the net volume of buys and sells. It starts at the visible range and resets after gaps. The feed must supply trade direction. An ≈ marks estimates or partial data. On a footprint chart, drag the Σ Δ heading to move the volume profile to the other side.
+- **Moving cost distribution** Add CYQ and move the crosshair to see estimated costs and the share in profit at that bar. The estimate uses loaded prices and volume and assumes long positions. On a continuous futures chart, you can start at the first session after a roll.
+- **Bar replay** Jump to a date or load earlier bars while choosing your replay starting point. On a 5-minute chart, choose Go to date and click a candle on that day. History depends on your feed. Replay keeps the existing data if it cannot verify the source or price adjustment.
+- **Offline history** Paste multiple symbols into Download history or choose a watchlist. Pick intervals for mainland Chinese stocks, US stocks and Binance spot separately. Check the stored dates before selecting a library for your chart. Enable Yahoo Finance first for US stocks.
+- **Feeds and workspace** Added read-only biquote, Gate CFD and Gate Stocks feeds with price and volume limitations shown for each. Gate Stocks uses live data only. Browse indicators by group and use saved chart settings in replay practice.
+- **Formulas and backtests** Improved Pine input previews, array handling and TDX debugging. Preview and save a separate v5 copy of supported simple Pine v4 moving averages. Backtests handle fractional lots and partial fills more accurately. A reversal entry below the minimum tradable size no longer closes an existing position.
+
+macOS [downloads](https://github.com/HZXJason/Locus/releases/download/v0.5.4/Locus_0.5.4_universal.dmg) retain the legacy `universal` filename and require Apple silicon. Intel Mac users can stay on [0.5.1](https://github.com/HZXJason/Locus/releases/tag/v0.5.1). On Windows x64, keep your existing installer format (EXE or MSI). Installers lack Authenticode signatures. Check SHA-256 before manual installation. In-app updates are signed separately.
+
+**Linux preview** For Ubuntu 24.04 x86_64 desktops, download the [installer](https://github.com/HZXJason/Locus/releases/download/v0.5.4/Locus_0.5.4_amd64.deb) and [checksum](https://github.com/HZXJason/Locus/releases/download/v0.5.4/Locus_0.5.4_amd64.deb.sha256). Run `sha256sum -c Locus_0.5.4_amd64.deb.sha256` in the download directory, then `sudo apt install ./Locus_0.5.4_amd64.deb` after verification. Install updates manually. Saving credentials requires a Secret Service provider such as GNOME Keyring. MT5 is unavailable on Linux.
+
+[Downloads and checksums](https://github.com/HZXJason/Locus/releases/tag/v0.5.4) · [English guide](https://github.com/HZXJason/Locus/blob/v0.5.4/README.en.md)
+
 # Locus v0.5.3
 
 ## 中文

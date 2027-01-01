@@ -32,7 +32,7 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 <h3>
   <a href="https://github.com/HZXJason/Locus/releases/latest">⬇️ Download for macOS &amp; Windows + Linux preview</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="#highlights">✨ What's New in v0.5.3</a>
+  <a href="#highlights">✨ What's New in v0.5.4</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="CHANGELOG.md">📋 Changelog</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -59,7 +59,16 @@ Multi-pane charts · Order flow & volume profiles · Native Rust formula engine 
 
 <a id="highlights"></a>
 
-## ✨ v0.5.3 · Pine array compatibility and replay trading improvements
+## ✨ v0.5.4 · Footprint CVD, moving cost distribution and replay by date
+
+- **Order flow** Add Footprint CVD to a regular candlestick chart to track the net volume of buys and sells. It starts at the visible range and resets after gaps. The feed must supply trade direction. An ≈ marks estimates or partial data. On a footprint chart, drag the Σ Δ heading to move the volume profile to the other side.
+- **Moving cost distribution** Add CYQ and move the crosshair to see estimated costs and the share in profit at that bar. The estimate uses loaded prices and volume and assumes long positions. On a continuous futures chart, you can start at the first session after a roll.
+- **Bar replay** Jump to a date or load earlier bars while choosing your replay starting point. On a 5-minute chart, choose Go to date and click a candle on that day. History depends on your feed. Replay keeps the existing data if it cannot verify the source or price adjustment.
+- **Offline history** Paste multiple symbols into Download history or choose a watchlist. Pick intervals for mainland Chinese stocks, US stocks and Binance spot separately. Check the stored dates before selecting a library for your chart. Enable Yahoo Finance first for US stocks.
+- **Feeds and workspace** Added read-only biquote, Gate CFD and Gate Stocks feeds with price and volume limitations shown for each. Gate Stocks uses live data only. Browse indicators by group and use saved chart settings in replay practice.
+- **Formulas and backtests** Improved Pine input previews, array handling and TDX debugging. Preview and save a separate v5 copy of supported simple Pine v4 moving averages. Backtests handle fractional lots and partial fills more accurately. A reversal entry below the minimum tradable size no longer closes an existing position.
+
+## v0.5.3 · Pine array compatibility and replay trading improvements
 
 - Fixed cases where Pine scripts read the wrong array slice inside a loop.
 - Improved drawing array copies and editor hints for diagnosing script errors.
@@ -438,7 +447,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 
 | Platform | Recommended Installer | System Requirements | Signing &amp; Verification |
 | :--- | :--- | :--- | :--- |
-| **macOS · Apple silicon** | `Locus_x.y.z_universal.dmg` | Apple M-series chips only | **Apple Developer ID signed &amp; notarized** — drag **Locus.app** to **Applications** and launch directly |
+| **macOS · Apple silicon** | `Locus_x.y.z_universal.dmg` | Apple M-series chips only. The `universal` suffix is a legacy filename. Use 0.5.1 on Intel Macs. | **Apple Developer ID signed &amp; notarized** — drag **Locus.app** to **Applications** and launch directly |
 | **Windows x64** | `Locus_x.y.z_x64-setup.exe` (recommended)<br />`Locus_x.y.z_x64_en-US.msi` | Windows 10 / 11 64-bit (uses system WebView2) | Installers are unsigned. Check the release SHA-256 before installing. In-app updates are signed separately. |
 | **Linux preview** | `Locus_x.y.z_amd64.deb` | Ubuntu 24.04 x86_64 desktop | Check SHA-256 and install manually. MT5 is unavailable. |
 
@@ -469,6 +478,7 @@ Get the latest official installer from [GitHub Releases](https://github.com/HZXJ
 - [x] **v0.4.0** — Order flow, four volume profile tools, broker connections, bundled TqSdk and 387 formula studies.
 - [x] **v0.4.1** — In-app downloads and restart, SOCKS5 and custom routing by feed and service.
 - [x] **v0.4.2** — Smooth wheel zoom, draggable watchlist group tabs and automatic high refresh rates on Mac.
+- [x] **v0.5.4** — Footprint CVD, moving cost distribution and replay by date
 - [x] **v0.5.3** — Pine array compatibility and replay trading improvements
 - [x] **v0.5.2** — Custom interval history and backtests (Apple silicon required on Mac)
 - [x] **v0.5.1** — Faster chart switching, local paper trading and market connections
